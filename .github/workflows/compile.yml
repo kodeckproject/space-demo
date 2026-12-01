@@ -1,0 +1,29 @@
+# Builds Space Demo with the ESP32 Arduino core 3.3.
+# The result is the "Build" badge in README.md.
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  console:
+    name: Space Demo (esp32 core 3.3.13)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: esp32:esp32:esp32s3:PSRAM=opi,FlashSize=16M,CDCOnBoot=cdc
+          platforms: |
+            - name: esp32:esp32
+              source-url: https://espressif.github.io/arduino-esp32/package_esp32_index.json
+              version: 3.3.13
+          libraries: |
+            - name: LovyanGFX
+              version: 1.3.1
+          sketch-paths: |
+            - SpaceDemo
+          enable-warnings-report: true
+
